@@ -109,25 +109,25 @@ const PK = ['bd.depth', 'bd.attack', 'bd.punch', 'bd.decay', 'sd.tune', 'sd.snap
   'bs.cutoff', 'bs.reso', 'bs.drive', 'bs.echo', 'bs.verb', 'st.tone', 'st.decay', 'st.echo', 'st.verb', 'fx.verb', 'fx.space'];
 const PRESETS = {
   'Peak Warehouse': { bpm: 142, swing: 0, kick: 'hard', acid: .55, root: 41.2, chord: [0, 7, 12], notes: [0, 0, 12, 0, 0, 0, 12, 0, 0, 0, 15, 0, 0, 12, 0, 7],
-    p: [45, 68, 85, 58, 55, 65, 30, 60, 40, 20, 74, 38, 72, 55, 35, 52, 62, 68, 0, 8, 70, 18, 35, 30, 24, 0],
+    p: [45, 68, 85, 58, 55, 65, 30, 60, 40, 20, 74, 38, 72, 55, 35, 52, 62, 68, 0, 8, 70, 18, 20, 15, 12, 0],
     g: ['x...x...x...x...', '................', '....x.......x...', 'xxxxxxxxxxxxxxxx', '..x...x...x...x.', '...........x..x.', '.xx..xx..xx..xx.', '..............x.'] },
   'Berlin Roll': { bpm: 133, swing: 4, kick: 'hard', acid: .25, root: 43.65, chord: [0, 3, 7], notes: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 0],
-    p: [58, 52, 68, 66, 45, 55, 38, 50, 50, 26, 56, 48, 56, 45, 45, 38, 48, 45, 10, 0, 42, 30, 70, 0, 0, 30],
+    p: [58, 52, 68, 66, 45, 55, 38, 50, 50, 26, 56, 48, 56, 45, 45, 38, 48, 45, 5, 0, 42, 30, 35, 0, 0, 15],
     g: ['x...x...x...x...', '............x...', '................', 'x.xxx.xxx.xxx.xx', '..x...x...x...x.', '..x.....x.x.....', '.x.x.x.x.x.x.x.x', '......x.........'] },
   'Electro': { bpm: 124, swing: 6, kick: 'hard', acid: .5, root: 49, chord: [0, 3, 7, 10], notes: [0, 0, 0, 12, 0, 10, 0, 0, 0, 0, 0, 12, 0, 7, 10, 0],
-    p: [45, 70, 85, 40, 55, 80, 40, 60, 45, 20, 70, 40, 68, 55, 35, 58, 55, 95, 0, 0, 68, 30, 25, 20, 12, 0],
+    p: [45, 70, 85, 40, 55, 80, 40, 60, 45, 20, 70, 40, 68, 55, 35, 58, 55, 95, 0, 0, 68, 30, 12, 10, 6, 0],
     g: ['x...x...x...x...', '....x.......x...', '....x.......x...', '..xx..xx..xx..xx', '..x...x...x...x.', '................', 'x.xx.x..x.xx.xx.', '......x.......x.'] },
   'Acid Jack': { bpm: 126, swing: 8, kick: 'deep', acid: .9, root: 55, chord: [0, 3, 7], notes: [0, 0, 12, 0, 3, 0, 0, 12, 0, 7, 0, 0, 10, 12, 0, 0],
-    p: [50, 60, 65, 35, 55, 60, 35, 55, 40, 22, 66, 40, 64, 55, 35, 48, 85, 55, 0, 0, 60, 20, 0, 0, 8, 0],
+    p: [50, 60, 65, 35, 55, 60, 35, 55, 40, 22, 66, 40, 64, 55, 35, 48, 85, 55, 0, 0, 60, 20, 0, 0, 4, 0],
     g: ['x...x...x...x...', '................', '....x.......x...', 'x.x.x.x.x.x.x.xx', '..x...x...x...x.', '................', 'x.xxx.xx.xx.xxx.', '................'] },
   'Deep House': { bpm: 122, swing: 18, kick: 'deep', acid: 0, root: 43.65, chord: [0, 3, 7, 10, 14], notes: [0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 7, 0, 0, 0, 0, 0],
-    p: [70, 35, 40, 42, 45, 45, 40, 48, 50, 30, 50, 48, 50, 50, 40, 32, 25, 15, 0, 0, 45, 45, 15, 25, 18, 0],
+    p: [70, 35, 40, 42, 45, 45, 40, 48, 50, 30, 50, 48, 50, 50, 40, 32, 25, 15, 0, 0, 45, 45, 8, 12, 9, 0],
     g: ['x...x...x...x...', '................', '....x.......x...', 'x..xx..xx..xx..x', '..x...x...x...x.', '......x......x..', 'x..x...x..x.....', 'x..x......x.....'] },
   'Breakbeat': { bpm: 134, swing: 24, kick: 'deep', acid: 0, root: 43.65, chord: [0, 4, 7, 11, 14], notes: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 7, 0, 0],
-    p: [55, 50, 55, 40, 60, 50, 25, 55, 45, 22, 60, 40, 58, 60, 30, 30, 15, 15, 0, 0, 55, 55, 30, 45, 25, 15],
+    p: [55, 50, 55, 40, 60, 50, 25, 55, 45, 22, 60, 40, 58, 60, 30, 30, 15, 15, 0, 0, 55, 55, 15, 22, 12, 8],
     g: ['x......x..x.....', '.........x.....x', '....x.......x...', 'x.x.x.xxx.x.x.x.', '..x.......x.....', '...x.....x..x...', 'x..x......x..x..', 'x.....x...x.....'] },
   'Dub Techno': { bpm: 118, swing: 12, kick: 'deep', acid: 0, root: 46.25, chord: [0, 3, 7, 10, 14], notes: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    p: [85, 10, 25, 55, 45, 40, 45, 42, 55, 18, 36, 55, 38, 70, 15, 22, 15, 8, 0, 10, 34, 62, 95, 85, 60, 70],
+    p: [85, 10, 25, 55, 45, 40, 45, 42, 55, 18, 36, 55, 38, 70, 15, 22, 15, 8, 0, 10, 34, 62, 50, 40, 30, 35],
     g: ['x...x...x...x...', '................', '................', '..x..xx...x..xx.', '......x.........', '....x.......x..x', 'x.....x...x.....', '..x.......x.....'] }
 };
 const FIRST = 'Peak Warehouse';
@@ -143,7 +143,7 @@ function convert(p) {
     'cp.tone': Math.round(950 + a['cp.tone'] * 750), 'cp.decay': Math.round(3500 * (.028 + a['cp.decay'] * .2)),
     'ch.decay': Math.round(4160 * (.011 + Math.pow(a['ch.decay'], 1.5) * .085)), 'oh.decay': Math.round(3450 * (.08 + Math.pow(a['oh.decay'], 1.4) * .5)), 'hh.tone': p.p[10],
 
-    'bs.cutoff': Math.round(70 * Math.pow(2, a['bs.cutoff'] * 5.6)), 'bs.reso': p.p[16], 'bs.acid': Math.round(p.acid * 100), 'bs.drive': p.p[17], 'bs.echo': p.p[18], 'bs.decay': Math.round(1000 * (.05 + (1 - p.acid) * .18)), 'fx.efb': Math.round((.32 + a['fx.space'] * .42) / .9 * 100), 'fx.vdec': p.p[24] >= 50 ? 2.8 : 1.6,
+    'bs.cutoff': Math.round(70 * Math.pow(2, a['bs.cutoff'] * 5.6)), 'bs.reso': p.p[16], 'bs.acid': Math.round(p.acid * 100), 'bs.drive': p.p[17], 'bs.echo': p.p[18], 'bs.decay': Math.round(1000 * (.05 + (1 - p.acid) * .18)), 'fx.efb': Math.round((.32 + a['fx.space'] * .42) / .9 * 100), 'fx.vdec': p.p[24] >= 30 ? 2.2 : 1.6,
     'st.tone': Math.min(12000, Math.round(300 * Math.pow(2, a['st.tone'] * 5.5))), 'st.decay': Math.round(1000 * (.08 + Math.pow(a['st.decay'], 1.5) * 1.6)),
     'st.chord': Math.max(0, CHORDS.findIndex(c => c[1].join() === p.chord.join())), 'st.echo': p.p[22], 'st.verb': p.p[23], 'fx.verb': p.p[24], 'fx.space': p.p[25]
   };
@@ -166,30 +166,30 @@ const VPRESETS = {
   "Chop Shop": {"s":"187","sw":28,"g":{"BD":"x..x......x..x..","CH":"x.x.x.x.x.x.x.x.","SD":"....x.......x...","RS":".......x..x.....","OH":"......x.......x."},"bk":0,"br":"gggggggggggggggg","cx":65,"lv":100,"root":38,"bs":["0",".",".","0",".",".",".",".",".",".","0",".",".","3",".","5"],"v":{"bd.tune":53,"bd.decay":380,"bd.punch":78,"bs.cutoff":800,"bs.drive":48,"bs.reso":28,"bs.fat":25,"bs.decay":220}},
   "Horns": {"s":"187","sw":30,"g":{"BD":"x......x..x.....","SD":"....x.......x...","CH":"x.x.x.x.x.x.x.x.","CR":"x...............","ST":"......x.........","CP":"....x.......x...","OH":"..........x.....","LT":"..............xx"},"ac":"....x.......x...","bk":2,"br":"3-.4-.......3-4-","cx":0,"lv":95,"root":38,"bs":["0",".",".","0",".",".",".",".",".",".","a5",".",".",".",".","."],"v":{"bd.tune":50,"bd.decay":560,"bs.cutoff":480,"bs.reso":26,"bs.decay":340,"st.chord":2,"st.tone":2800,"st.decay":420,"lvl.ST":-11,"lvl.CP":-10,"lvl.LT":-10}},
   "Scratch": {"s":"187","sw":34,"g":{"BD":"x......x..x..x..","SD":"....x.......x...","CH":"x.x.x.x.x.x.x.x.","OH":".......x........","RS":"..x.......x.....","MT":"..............x.","HT":"...............x"},"bk":3,"br":"........8-8-.8-.","cx":0,"lv":90,"root":38,"bs":["0",".",".",".",".",".",".","0",".",".","0",".","-2",".",".","."],"v":{"bd.tune":48,"bd.decay":700,"bd.attack":50,"bs.cutoff":380,"bs.fat":70,"bs.decay":400}},
-  "Warehouse": {"s":"888","sw":0,"g":{"BD":"x...x...x...x...","CH":"xxxxxxxxxxxxxxxx","OH":"..x...x...x...x.","CP":"....x.......x...","ST":".......x......x.","RD":"x.x.x.x.x.x.x.x.","LT":"...............x"},"ac":"x...x...x...x...","bk":4,"br":"gggggggggggggggg","cx":0,"lv":90,"v":{"bs.acid":0,"bs.cutoff":200,"bs.reso":15,"bs.fat":45,"bs.decay":80,"bs.drive":65,"bd.tune":52,"bd.decay":380,"st.chord":1,"st.tone":5000,"st.decay":180,"st.echo":45,"lvl.ST":-12,"lvl.RD":-14,"lvl.SM":-10},"bs":[".","0","0","0",".","0","0","0",".","0","0","0",".","0","0","0"],"root":45},
+  "Warehouse": {"s":"888","sw":0,"g":{"BD":"x...x...x...x...","CH":"xxxxxxxxxxxxxxxx","OH":"..x...x...x...x.","CP":"....x.......x...","ST":".......x......x.","RD":"x.x.x.x.x.x.x.x.","LT":"...............x"},"ac":"x...x...x...x...","bk":4,"br":"gggggggggggggggg","cx":0,"lv":90,"v":{"bs.acid":0,"bs.cutoff":200,"bs.reso":15,"bs.fat":45,"bs.decay":80,"bs.drive":65,"bd.tune":52,"bd.decay":380,"st.chord":1,"st.tone":5000,"st.decay":180,"st.echo":22,"lvl.ST":-12,"lvl.RD":-14,"lvl.SM":-10},"bs":[".","0","0","0",".","0","0","0",".","0","0","0",".","0","0","0"],"root":45},
   "Gabba": {"s":"888","sw":0,"g":{"CH":"..x...x...x...x.","CP":"....x.......x...","RD":"x.x.x.x.x.x.x.x.","ST":"x..x..x.........","CR":"x...............","HT":".............x.x"},"bk":5,"br":"gggggggggggggggg","cx":0,"lv":110,"root":45,"bs":["a0",".","0",".","a0",".","0",".","a0",".","0",".","a0",".","s0","12"],"v":{"st.chord":0,"st.tone":9000,"st.decay":150,"lvl.ST":-10,"lvl.RD":-13,"bs.cutoff":1100,"bs.reso":80}},
   "Trance Stab": {"s":"888","sw":0,"g":{"BD":"x...x...x...x...","CH":"x.x.x.x.x.x.x.x.","OH":"..x...x...x...x.","RD":"x.x.x.x.x.x.x.x.","CP":"....x.......x...","CR":"x...............","LT":"..............x."},"bk":6,"br":"..1-..1-..2-..3-","cx":0,"lv":95,"v":{"bd.tune":56,"bd.decay":280,"bs.acid":0,"bs.cutoff":520,"bs.reso":30,"bs.fat":65,"bs.decay":110,"bs.drive":50},"bs":[".",".","0",".",".",".","0",".",".",".","-4",".",".",".","-2","."],"root":45},
   "Industry": {"s":"888","k":"888o","sw":0,"g":{"BD":"x...x...x...x...","CH":"xxxxxxxxxxxxxxxx","RS":"...x..x....x..x.","CP":"....x.......x...","LT":"......x......x..","MT":".........x......","OH":"..x...x...x...x."},"ac":"x...x...x...x...","bk":7,"br":"..1-......7-..5-","cx":0,"lv":90,"v":{"bd.tune":50,"bd.decay":500,"drv.BD":75,"lt.tune":-5,"mt.tune":-3,"drv.LT":60,"drv.MT":60,"lvl.CP":-9,"bs.acid":0,"bs.cutoff":300,"bs.drive":90,"bs.decay":90,"bs.reso":40},"bs":[".","0",".",".",".","0",".",".",".","0",".",".",".","0",".","."],"root":41},
   "Acid 155": {"s":"888","sw":0,"g":{"BD":"x...x...x...x...","CH":"..x...x...x...x.","CP":"....x.......x...","OH":"..x...x...x...x.","RD":"x.x.x.x.x.x.x.x.","HT":".......x.....x.."},"bk":4,"br":"gggggggggggggggg","cx":0,"lv":70,"root":45,"bs":["a0","0","s12","0","3","a0","s0","10","0","a12","0","s7","a0","0","3","s15"],"v":{"bd.tune":57,"bd.decay":260,"bs.reso":86,"bs.cutoff":480,"bs.decay":150,"lvl.RD":-14,"lvl.HT":-10}},
   "Schranz": {"s":"888","k":"888o","sw":0,"g":{"BD":"x...x...x...x...","CH":"xxxxxxxxxxxxxxxx","LT":"..x...x...x...x.","MT":".x...x...x...x..","HT":"...x...x...x...x","OH":"..x...x...x...x.","RS":"......x......x..","CP":"............x..."},"ac":"x...x...x...x...","bk":4,"br":"gggggggggggggggg","cx":0,"lv":75,"v":{"bs.acid":0,"bs.cutoff":260,"bs.reso":15,"bs.fat":45,"bs.decay":80,"bs.drive":85,"bd.tune":56,"bd.decay":300,"drv.BD":70,"lvl.CP":-10,"lvl.OH":-7},"bs":[".",".","0",".",".",".","0",".",".",".","0",".",".",".","0","0"],"root":45},
-  "Rolling": {"s":"888","sw":0,"g":{"RS":".x..x..x.x..x..x","BD":"x...x...x...x...","OH":"..x...x...x...x.","CH":"x.xxx.xxx.xxx.xx","CP":"....x.......x...","LT":".......x.......x","ST":"..........x....."},"bk":4,"br":"gggggggggggggggg","cx":0,"lv":95,"v":{"bs.acid":0,"bs.cutoff":170,"bs.reso":15,"bs.fat":55,"bs.decay":80,"bs.drive":65,"bd.tune":53,"bd.decay":300,"st.chord":1,"st.tone":3500,"st.decay":140,"st.echo":55,"lvl.ST":-13},"bs":[".","0","0","0",".","0","0","0",".","0","0","0",".","0","0","3"],"root":43},
-  "Peak Time": {"s":"888","sw":0,"g":{"BD":"x...x...x...x...","CP":"....x.......x...","OH":"..x...x...x...x.","RD":"x.x.x.x.x.x.x.x.","CR":"x...............","ST":"..x..x....x..x..","LT":"..............xx","CH":"x.xxx.xxx.xxx.xx"},"ac":"x...x...x...x...","bk":6,"br":"1-..1-..6-..7-.4","cx":0,"lv":100,"v":{"bd.tune":55,"bd.decay":350,"bs.cutoff":800,"bs.reso":78,"st.chord":1,"st.tone":7000,"st.decay":160,"st.echo":35,"lvl.ST":-12,"lvl.CH":-8},"bs":[".",".","a0",".",".",".","0",".",".",".","a0",".",".",".","s12","."],"root":45}
+  "Rolling": {"s":"888","sw":0,"g":{"RS":".x..x..x.x..x..x","BD":"x...x...x...x...","OH":"..x...x...x...x.","CH":"x.xxx.xxx.xxx.xx","CP":"....x.......x...","LT":".......x.......x","ST":"..........x....."},"bk":4,"br":"gggggggggggggggg","cx":0,"lv":95,"v":{"bs.acid":0,"bs.cutoff":170,"bs.reso":15,"bs.fat":55,"bs.decay":80,"bs.drive":65,"bd.tune":53,"bd.decay":300,"st.chord":1,"st.tone":3500,"st.decay":140,"st.echo":25,"lvl.ST":-13},"bs":[".","0","0","0",".","0","0","0",".","0","0","0",".","0","0","3"],"root":43},
+  "Peak Time": {"s":"888","sw":0,"g":{"BD":"x...x...x...x...","CP":"....x.......x...","OH":"..x...x...x...x.","RD":"x.x.x.x.x.x.x.x.","CR":"x...............","ST":"..x..x....x..x..","LT":"..............xx","CH":"x.xxx.xxx.xxx.xx"},"ac":"x...x...x...x...","bk":6,"br":"1-..1-..6-..7-.4","cx":0,"lv":100,"v":{"bd.tune":55,"bd.decay":350,"bs.cutoff":800,"bs.reso":78,"st.chord":1,"st.tone":7000,"st.decay":160,"st.echo":18,"lvl.ST":-12,"lvl.CH":-8},"bs":[".",".","a0",".",".",".","0",".",".",".","a0",".",".",".","s12","."],"root":45}
 };
 // each machine's own sound, under every one of its patterns (the knobs are the same on all three)
 const VSOUND = {
   // the first kits: Schranz, Industry, Boom Bap and Dusty keep them ("k" in the pattern), because Mathew preferred those four as they were
   '187o': { bpm: 96, 'bd.tune': 47, 'bd.decay': 950, 'bd.attack': 30, 'bd.punch': 38, 'bd.rumble': 0, 'sd.tune': -1.5, 'sd.tone': 38, 'sd.snappy': 48, 'sd.decay': 260, 'cp.tone': 1050, 'cp.decay': 260,
     'ch.decay': 55, 'oh.decay': 380, 'hh.tone': 34, 'rs.tune': -2, 'cr.tone': 35, 'cr.decay': 1800, 'bs.cutoff': 280, 'bs.reso': 18, 'bs.acid': 0, 'bs.drive': 22, 'bs.fat': 65, 'bs.decay': 420,
-    'st.tone': 1700, 'st.decay': 520, 'st.chord': 3, 'fx.verb': 2, 'fx.space': 0, 'fx.drive': 18, 'fx.vdec': .6, 'drv.BD': 12, 'drv.SD': 18, 'flt.CH': -10, 'flt.SM': -6, 'drv.SM': 14, 'accent': 4 },
+    'st.tone': 1700, 'st.decay': 520, 'st.chord': 3, 'fx.verb': 2, 'fx.space': 0, 'fx.drive': 10, 'fx.vdec': .6, 'drv.BD': 12, 'drv.SD': 18, 'flt.CH': -10, 'flt.SM': -6, 'drv.SM': 14, 'accent': 4 },
   '888o': { bpm: 155, 'bd.tune': 54, 'bd.decay': 420, 'bd.attack': 92, 'bd.punch': 100, 'bd.rumble': 85, 'sd.tune': 1, 'sd.snappy': 75, 'sd.decay': 220, 'cp.tone': 1500, 'cp.decay': 240,
     'ch.decay': 42, 'oh.decay': 300, 'hh.tone': 82, 'rd.tone': 70, 'bs.cutoff': 700, 'bs.reso': 72, 'bs.acid': 85, 'bs.drive': 80, 'bs.decay': 120, 'st.tone': 6000, 'st.decay': 280, 'st.chord': 1,
-    'fx.verb': 20, 'fx.space': 14, 'fx.drive': 34, 'fx.vdec': 2.2, 'fx.etime': 2, 'fx.efb': 40, 'drv.BD': 55, 'drv.CP': 30, 'flt.SM': 0, 'drv.SM': 25, 'accent': 7 },
+    'fx.verb': 10, 'fx.space': 7, 'fx.drive': 20, 'fx.vdec': 1.6, 'fx.etime': 2, 'fx.efb': 36, 'drv.BD': 55, 'drv.CP': 30, 'flt.SM': 0, 'drv.SM': 25, 'accent': 7 },
   187: { bpm: 93, 'bd.tune': 49, 'bd.decay': 600, 'bd.attack': 58, 'bd.punch': 62, 'bd.rumble': 0, 'sd.tune': -1, 'sd.tone': 60, 'sd.snappy': 68, 'sd.decay': 230, 'cp.tone': 1350, 'cp.decay': 220,
     'ch.decay': 48, 'oh.decay': 340, 'hh.tone': 58, 'rs.tune': 0, 'cr.tone': 50, 'cr.decay': 1600, 'bs.cutoff': 420, 'bs.reso': 18, 'bs.acid': 0, 'bs.drive': 28, 'bs.fat': 55, 'bs.decay': 380,
-    'st.tone': 3200, 'st.decay': 480, 'st.chord': 3, 'fx.verb': 2, 'fx.space': 0, 'fx.drive': 22, 'fx.vdec': .6, 'drv.BD': 22, 'drv.SD': 26, 'drv.SM': 20, 'accent': 5 },
+    'st.tone': 3200, 'st.decay': 480, 'st.chord': 3, 'fx.verb': 2, 'fx.space': 0, 'fx.drive': 12, 'fx.vdec': .6, 'drv.BD': 22, 'drv.SD': 26, 'drv.SM': 20, 'accent': 5 },
   888: { bpm: 155, 'bd.tune': 55, 'bd.decay': 330, 'bd.attack': 95, 'bd.punch': 100, 'bd.rumble': 40, 'sd.tune': 1, 'sd.tone': 62, 'sd.snappy': 78, 'sd.decay': 200, 'cp.tone': 1650, 'cp.decay': 200,
     'ch.decay': 36, 'oh.decay': 260, 'hh.tone': 90, 'rd.tone': 78, 'cr.tone': 62, 'bs.cutoff': 900, 'bs.reso': 70, 'bs.acid': 85, 'bs.drive': 80, 'bs.decay': 120, 'st.tone': 7500, 'st.decay': 260, 'st.chord': 1,
-    'fx.verb': 12, 'fx.space': 12, 'fx.drive': 40, 'fx.vdec': 1.3, 'fx.etime': 2, 'fx.efb': 38, 'drv.BD': 60, 'drv.CP': 35, 'drv.SM': 30, 'accent': 7 }
+    'fx.verb': 6, 'fx.space': 6, 'fx.drive': 22, 'fx.vdec': 1.2, 'fx.etime': 2, 'fx.efb': 34, 'drv.BD': 60, 'drv.CP': 35, 'drv.SM': 30, 'accent': 7 }
 };
 function convertV(p) {
   const v = Object.assign({}, VSOUND[p.k || p.s]); if (p.bpm) v.bpm = p.bpm; v.shuffle = Math.round(50 + p.sw / 4); if (p.v) Object.assign(v, p.v);   /* v: this pattern's own kick, bass and instrument settings on top of the machine's kit */ v['sm.bank'] = p.bk; v['sm.chop'] = p.cx; v['lvl.SM'] = half(LEVEL.SM + 20 * Math.log10(Math.max(1, p.lv) / 100));
@@ -246,6 +246,7 @@ function loadPreset(name) {
   const st = styleOf(name); if (!st) return;
   const c = st === '442' ? convert(PRESETS[name]) : convertV(VPRESETS[name]), vol = P.vol; S.style = st; preloadBank(c.v['sm.bank'] != null ? c.v['sm.bank'] : DEF['sm.bank'].df);
   Object.keys(DEF).forEach(k => { P[k] = DEF[k].df; }); Object.assign(P, c.v); P.vol = vol;
+  const mf = MIXFIX[name]; if (mf) Object.keys(mf).forEach(k => { const q = 'lvl.' + k; P[q] = clamp(half(P[q] + mf[k]), DEF[q].mn, DEF[q].mx); });
   presetVals = Object.assign({}, P, { vol: DEF.vol.df });
   Object.assign(S, { preset: name, dirty: false, scenes: [c.sc], sc: 0, chain: false, last: 16, mute: {}, mem: {} }); pend = null;
 }
@@ -271,9 +272,37 @@ const keepBeats = () => { try { localStorage.setItem(LSB, JSON.stringify(beats))
 /* ---------- 3. sound engine ---------- */
 /* Drums are made the way the classic analogue machines make them: ringing resonators hit by a pulse,
    banks of six square waves for the metal, filtered noise for snap and clap. Works on a live or an offline context. */
-const BUS = .4, CLIPIN = .56, OUT = .79, DUCK = .75, BDUCK = .72;   // louder into the soft clip (patterns land near -13 LUFS with peaks around -3 dBFS, so the kick keeps its punch); the ceiling stays at -1 dBFS: tanh(3.5) / tanh(1.4) × .79
-const PTRIM = { 'Peak Warehouse': 0.5, 'Berlin Roll': -1.0, 'Electro': 1.5, 'Acid Jack': 2.0, 'Deep House': 3.0, 'Breakbeat': 1.5, 'Dub Techno': 0.0,
-  'Boom Bap': 1.5, 'Dusty': 1.5, 'Stab City': 2.0, 'Vox Hits': 3.5, 'Laid Back': 3.5, 'Chop Shop': 0.5, 'Horns': 3.0, 'Scratch': 2.5, 'Warehouse': -2.0, 'Gabba': 0.0, 'Trance Stab': 0.5, 'Industry': -1.0, 'Acid 155': 0.0, 'Schranz': -1.0, 'Rolling': -1.0, 'Peak Time': -1.0 };   // dB per pattern, so they all play at the same loudness   // headroom into the master chain, output trim after the limiter, how far the kick dips the rest
+const BUS = .4, CLIPIN = .56, OUT = .75, DUCK = .75, BDUCK = .72;   // patterns land at -11 LUFS (PTRIM), the limiter takes the peaks and the soft clip rounds off what is left; the ceiling is -1.45 dBFS, so true peaks stay under -1 dBTP: tanh(3.5) / tanh(1.4) × .75
+const PTRIM = { 'Peak Warehouse': 2.5, 'Berlin Roll': 2.0, 'Electro': 4.0, 'Acid Jack': 5.0, 'Deep House': 6.0, 'Breakbeat': 4.5, 'Dub Techno': 6.0, 
+  'Boom Bap': 4.0, 'Dusty': 5.5, 'Stab City': 5.0, 'Vox Hits': 7.5, 'Laid Back': 8.0, 'Chop Shop': 3.5, 'Horns': 6.0, 'Scratch': 6.5, 'Warehouse': 0.5, 'Gabba': 1.0, 'Trance Stab': 2.5, 'Industry': 0.5, 'Acid 155': 3.0, 'Schranz': 2.0, 'Rolling': 2.0, 'Peak Time': 1.0 };   // dB per pattern, so they all play at the same loudness   // headroom into the master chain, output trim after the limiter, how far the kick dips the rest
+// MIX PASS: per pattern, the channels that sat outside a mix engineer's range for their job, moved to the edge of it (dB on the fader).
+// Measured against the kick in loudness units over four bars, with the effects returns counted: bass 0 to +3, snare and clap -4 to 0,
+// hats -11 to -5, rim and percussion -15 to -7, cymbals -13 to -6, stab -9 to 0, sampler -6 to +2. Anything already inside its range is left where Mathew had it.
+const MIXFIX = {
+  'Peak Warehouse': { BS: 1, CH: -0.5, ST: 3 },
+  'Berlin Roll': { BS: 2.5, ST: 3 },
+  'Electro': { ST: 2 },
+  'Acid Jack': { BS: -1, CH: -3, OH: -3.5 },
+  'Deep House': { CH: -2, CP: -1, MT: -0.5, OH: -3.5 },
+  'Breakbeat': { CH: -1, CP: -2.5, HT: -4.5, MT: -4, OH: -2 },
+  'Dub Techno': { BS: 0.5, CH: -2.5, HT: -9, MT: -7, OH: -6.5 },
+  'Boom Bap': { BS: -0.5, CH: -1.5, SM: 4.5 },
+  'Dusty': { SM: 2.5 },
+  'Stab City': { BS: -0.5, CH: -1.5, SM: 1.5 },
+  'Vox Hits': { BS: -1, SM: -5 },
+  'Laid Back': { BS: -0.5, SM: 2.5 },
+  'Chop Shop': { BS: -2, SM: 4.5 },
+  'Horns': { CH: -1.5, SM: 1.5 },
+  'Scratch': { SM: -5 },
+  'Warehouse': { SM: 3.5, ST: 3 },
+  'Gabba': { BS: -2.5, CR: -1.5, HT: -0.5, SM: 6 },
+  'Trance Stab': { RD: -0.5, SM: -2 },
+  'Industry': { BS: 3, SM: 4 },
+  'Acid 155': { BS: -2.5, SM: 3.5 },
+  'Schranz': { SM: 3.5 },
+  'Rolling': { BS: -1, SM: 3.5, ST: 3 },
+  'Peak Time': { BS: 1.5, CR: -3.5, RD: -1, SM: -2, ST: 3 }
+};
 const trimOf = () => { const b = beats.find(x => x.name === S.preset); return b ? +b.trim || 0 : PTRIM[S.preset] || 0; };
 const HAT_F = [205.3, 304.4, 369.6, 522.7, 540, 800], RIDE_F = [263, 400, 421, 474, 587, 845];
 const curves = {};
@@ -282,6 +311,29 @@ const setCurve = (ws, c) => { if (ws._c !== c) { ws._c = c; ws.curve = c; } };  
 function shape(k, comp) { const id = k.toFixed(2) + '|' + comp.toFixed(2); if (curves[id]) return curves[id]; const c = new Float32Array(2049), n = Math.tanh(k); for (let i = 0; i < 2049; i++) c[i] = Math.tanh(k * (i / 1024 - 1)) / n * comp; /* odd length: silence in gives silence out */ return (curves[id] = c); }
 // drive that adds grit without jumping in level: a signal peaking at A is rounded off, and the quiet parts only come up a little (about 3 dB at full drive)
 function soft(amt, A) { const id = 's' + amt.toFixed(2) + '|' + A; if (curves[id]) return curves[id]; const kA = .05 + amt * 3, k = kA / A, m = Math.pow(Math.tanh(kA) / kA, .5), c = new Float32Array(2049); for (let i = 0; i < 2049; i++) c[i] = A * Math.tanh(k * (i / 1024 - 1)) / Math.tanh(kA) * m; return (curves[id] = c); }
+// MIXING DESK: every channel's fixed EQ, the way an engineer sets up a drum mix before touching a fader. High-passes clear the low end for the kick
+// and the bass, a few small cuts take out mud and box, and the bass and the sampler get a gentle compressor so a resonant note or a loud slice
+// doesn't jump out. [type, Hz, Q, dB]. Nothing here is a knob: the channel's own FILTER and DRIVE still sit in front of it.
+const STRIP = {
+  BD: [['highpass', 24, .7], ['peaking', 340, 1.3, -2]],          // subsonic out; the cardboard box out
+  BS: [['highpass', 30, .6], ['peaking', 240, 1.1, -1.5]],        // under the lowest note; out of the kick's knock
+  SD: [['highpass', 95, .7], ['peaking', 480, 1.4, -1.5]],        // body stays, boxiness out
+  CP: [['highpass', 190, .7], ['peaking', 900, 1.2, -1]],
+  RS: [['highpass', 230, .7]],
+  LT: [['highpass', 45, .7]], MT: [['highpass', 65, .7]], HT: [['highpass', 90, .7]],
+  CH: [['highpass', 380, .7]], OH: [['highpass', 330, .7]],      // the hats live above 2 k: nothing they have down here is wanted
+  CR: [['highpass', 400, .7]], RD: [['highpass', 330, .7]],
+  ST: [['peaking', 300, 1, -1.5]],                                // the stab's own high-pass at 170 Hz is already in front
+  SM: [['highpass', 28, .6]]
+};
+// [threshold dB, ratio, attack s, release s, knee dB]: about 3-5 dB of gain reduction on the loudest notes, none on the quiet ones
+const SCOMP = { BS: [-4, 3, .01, .12, 0], SM: [-12, 2.5, .005, .14, 0] };   // set from the measured peaks: the bass hits about +2 dBFS inside the engine, a sampler loop about -5
+const LIM_T = -3;   // limiter threshold (its own make-up is taken back off): peaks into the soft clip stop at about .4, which comes out near -2 dBFS
+function strip(X, k) {
+  const ns = (STRIP[k] || []).map(([ty, f, q, gn]) => X.bq(ty, f, q, gn));
+  const c = SCOMP[k]; if (c) { const n = X.ac.createDynamicsCompressor(); [n.threshold.value, n.ratio.value, n.attack.value, n.release.value, n.knee.value] = c; ns.push(n, X.g(Math.pow(10, .6 * c[0] * (1 - 1 / c[1]) / 20))); }   // Web Audio adds its own make-up gain to a compressor: taken back off, so the fader still means what it says
+  if (!ns.length) ns.push(X.g(1)); X.chain(...ns); return [ns[0], ns[ns.length - 1]];
+}
 function mkEngine(ac, live) {
   const g = (v = 1) => { const n = ac.createGain(); n.gain.value = v; return n; };
   const bq = (type, f, q, gn) => { const n = ac.createBiquadFilter(); n.type = type; n.frequency.value = f; if (q != null) n.Q.value = q; if (gn != null) n.gain.value = gn; return n; };
@@ -300,9 +352,11 @@ function mkEngine(ac, live) {
   const comp = ac.createDynamicsCompressor(); comp.threshold.value = -12; comp.knee.value = 12; comp.ratio.value = 2.5; comp.attack.value = .03; comp.release.value = .12;   // glue, not squash: the attack lets the kick through, the release breathes in time with a techno groove
   // output limiter: the same soft curve as before, but it now keeps bending smoothly for peaks up to 2.5× full scale instead of chopping them flat,
   // and it is not oversampled (an oversampled last stage overshoots past full scale, and the sound card turns that into crackle)
+  // brick-wall stage before the soft clip: a fast look-ahead limiter takes the peaks, so the clip after it only rounds off what slips through
+  const lim = ac.createDynamicsCompressor(); lim.threshold.value = LIM_T; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .06;
   const clip = ac.createWaveShaper(); { const c = new Float32Array(4096), n = Math.tanh(1.4); for (let i = 0; i < 4096; i++) c[i] = Math.tanh(1.4 * 2.5 * (i / 2047.5 - 1)) / n; clip.curve = c; } clip.oversample = 'none';
   X.an = ac.createAnalyser(); X.an.fftSize = 512;
-  chain(X.mix, X.lo, X.mid, X.hi, X.lp1, X.lp2, X.hp1, X.hp2, X.drv, X.mst, comp, g(CLIPIN), clip, g(OUT), X.an, ac.destination);
+  chain(X.mix, X.lo, X.mid, X.hi, X.lp1, X.lp2, X.hp1, X.hp2, X.drv, X.mst, comp, lim, g(Math.pow(10, .6 * LIM_T * .95 / 20) * CLIPIN), clip, g(OUT), X.an, ac.destination);
 
   // reverb: pre-delay → generated room with a tail that gets darker → band-limited return
   X.revIn = g(); const pre = ac.createDelay(.1); pre.delayTime.value = .018;
@@ -318,7 +372,8 @@ function mkEngine(ac, live) {
     const c = X.ch[k] = g(1), bus = k === 'BD' ? X.mix : X.duck;
     X.cdrv[k] = ac.createWaveShaper(); X.clp[k] = bq('lowpass', 22000, -3); X.chp[k] = bq('highpass', 10, -3);
     X.pan[k] = ac.createStereoPanner ? ac.createStereoPanner() : g(1);
-    if (k === 'BS') { X.bduck = g(); chain(X.cdrv[k], X.clp[k], X.chp[k], c, X.pan[k], X.bduck, bus); } else chain(X.cdrv[k], X.clp[k], X.chp[k], c, X.pan[k], bus); X.in[k] = X.pre[k] = X.cdrv[k];
+    const st = strip(X, k);   // the channel's fixed mix EQ (and compressor on bass and sampler), before its fader
+    if (k === 'BS') { X.bduck = g(); chain(X.cdrv[k], X.clp[k], X.chp[k], st[0]); chain(st[1], c, X.pan[k], X.bduck, bus); } else { chain(X.cdrv[k], X.clp[k], X.chp[k], st[0]); chain(st[1], c, X.pan[k], bus); } X.in[k] = X.pre[k] = X.cdrv[k];
     X.sv[k] = g(0); c.connect(X.sv[k]); X.sv[k].connect(X.revIn);
     X.sd[k] = g(0); c.connect(X.sd[k]); X.sd[k].connect(X.dlyIn);
     if (live) { const a = ac.createAnalyser(); a.fftSize = 256; c.connect(a); X.chAn[k] = a; }       // feeds the mixer's channel meter
