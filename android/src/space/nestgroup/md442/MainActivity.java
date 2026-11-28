@@ -32,6 +32,10 @@ import java.util.Map;
 public class MainActivity extends Activity {
     static final String HOST = "music.nestgroup.space";
     static final String START = "https://" + HOST + "/md442/app/";
+    static final String VERSION_NAME = "2.4";   // keep in step with versionName in the manifest (3 characters)
+    // Updates: the machine (md442.js, css, samples) always comes from the site, so web changes need no new APK.
+    // For the app itself, the site's version.json names the newest APK; if it is newer, the app offers to download it.
+    static final String UPDATE_INFO = "https://" + HOST + "/md442/android/version.json";
     WebView web;
     static final int PICK = 1, SAVE = 2;
     ValueCallback<Uri[]> picking;
@@ -58,7 +62,7 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
-        s.setUserAgentString(s.getUserAgentString() + " MD442-Android/1.6");
+        s.setUserAgentString(s.getUserAgentString() + " MD442-Android/" + VERSION_NAME);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, String url) {
@@ -132,6 +136,39 @@ public class MainActivity extends Activity {
         setContentView(web);
         immersive();
         if (b != null) web.restoreState(b); else web.loadUrl(START);
+        if (b == null) checkForUpdate();
+    }
+    void checkForUpdate() {
+        new Thread(new Runnable() { public void run() {
+            try {
+                HttpURLConnection c = (HttpURLConnection) new URL(UPDATE_INFO).openConnection();
+                c.setConnectTimeout(5000); c.setReadTimeout(5000); c.setUseCaches(false);
+                if (c.getResponseCode() != 200) { c.disconnect(); return; }
+                java.io.ByteArrayOutputStream buf = new java.io.ByteArrayOutputStream(); InputStream in = c.getInputStream();
+                byte[] chunk = new byte[4096]; int n; while ((n = in.read(chunk)) > 0 && buf.size() < 65536) buf.write(chunk, 0, n);
+                in.close(); c.disconnect();
+                org.json.JSONObject j = new org.json.JSONObject(buf.toString("UTF-8"));
+                final int code = j.getInt("versionCode");
+                final String name = j.optString("versionName", ""), url = j.optString("url", "https://" + HOST + "/api/md442.apk");
+                int mine = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+                final android.content.SharedPreferences prefs = getSharedPreferences("md442", MODE_PRIVATE);
+                if (code <= mine || prefs.getInt("skipped", 0) == code || !url.startsWith("https://")) return;
+                runOnUiThread(new Runnable() { public void run() {
+                    if (isFinishing()) return;
+                    new android.app.AlertDialog.Builder(MainActivity.this)
+                        .setTitle("MD|442 " + name + " is available")
+                        .setMessage("Download it, open the file and tap Update. Your beats stay on the phone.")
+                        .setPositiveButton("Download", new android.content.DialogInterface.OnClickListener() { public void onClick(android.content.DialogInterface d, int w) {
+                            try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception e) {}
+                        }})
+                        .setNegativeButton("Later", null)
+                        .setNeutralButton("Skip this version", new android.content.DialogInterface.OnClickListener() { public void onClick(android.content.DialogInterface d, int w) {
+                            prefs.edit().putInt("skipped", code).apply();
+                        }})
+                        .show();
+                }});
+            } catch (Exception e) {}
+        }}).start();
     }
     static String assetFor(String p) {
         if (p == null) return null;
@@ -139,12 +176,14 @@ public class MainActivity extends Activity {
         String[] files = { "/md442/md442.js", "/md442/md442.css", "/md442/md442-dark.css", "/md442/md442-ux.css",
             "/md442/app/icon-192.png", "/md442/app/icon-512.png", "/md442/app/manifest.webmanifest" };
         for (String f : files) if (p.equals(f)) return f.substring(1);
+        if (p.startsWith("/md442/samples/md") && p.endsWith(".wav") && !p.contains("..")) return p.substring(1);   // MD187 / MD888 banks
         return null;
     }
     static String mime(String a) {
         if (a.endsWith(".js")) return "text/javascript";
         if (a.endsWith(".css")) return "text/css";
         if (a.endsWith(".png")) return "image/png";
+        if (a.endsWith(".wav")) return "audio/wav";
         if (a.endsWith(".webmanifest")) return "application/manifest+json";
         return "text/html";
     }
