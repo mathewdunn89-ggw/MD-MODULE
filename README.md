@@ -52,6 +52,11 @@ One console, three sounds. Switch under the logo, or open a machine by its own l
 | [**MD\|187**](https://music.nestgroup.space/md187/) | 90s hip-hop: boom bap, dusty drums, stabs, vocal hits | 96 | Boom Bap, Dusty, Stab City, Vox Hits, Laid Back, Chop Shop, Horns, Scratch |
 | [**MD\|888**](https://music.nestgroup.space/md888/) | Hard techno: warehouse, gabba, rumble, trance stabs | 155 | Warehouse, Gabba, Trance Stab, Industry, Acid 155, Schranz, Rolling, Peak Time |
 
+**How it's mixed.** Each instrument has its own channel EQ: high-passes leave everything under 90 Hz to the kick and
+bass, and small cuts take the box out of the kick and snare. The bass and the sampler each run through a gentle compressor.
+The master runs through a glue compressor, a look-ahead limiter and a soft clip. All 23 patterns play at -11 LUFS with
+true peaks at or under -1 dBTP. Patterns start with light reverb, echo and drive, so the effects are yours to add.
+
 <p align="center">
   <img src="docs/img/md442-console.png" alt="MD|442 console" width="100%">
 </p>
@@ -129,6 +134,8 @@ The MD|187 and MD|888 loops are free to download and use in your own tracks.
 | **MD888**, hard techno, 155 BPM | RUMBLE, GABBA, TRANCE, HITS: 4 loops and 32 slices | [MD888-sample-pack.zip](https://github.com/mathewdunn89-ggw/MD-MODULE/releases/download/sample-packs/MD888-sample-pack.zip) |
 
 - WAV, 44.1 kHz, 16-bit, mono. Each loop is cut into 8 equal slices and every slice starts on a hit.
+- **Mastered**: every loop is at -13 LUFS with a -1 dBTP ceiling, with DC and sub-rumble removed, so they all sit at the
+  same level ([`tools/master_banks.py`](tools/master_banks.py)).
 - **Every sound is synthesised from scratch** by [`tools/gen_banks.py`](tools/gen_banks.py). Nothing is recorded,
   and nothing is taken from a record or from another product.
 - **Licence: [CC0 1.0](samples/LICENSE)**. Use them in any track, commercial or not, with no credit needed.

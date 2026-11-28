@@ -17,6 +17,9 @@ Free loops from MD-Modules. Ready-made packs with every loop also cut into its 8
 
 WAV, 44.1 kHz, 16-bit, mono. Each loop cuts into 8 equal slices and every slice starts on a hit.
 
+**Mastered**: [`tools/master_banks.py`](../tools/master_banks.py) puts every loop at -13 LUFS (ITU-R BS.1770) with a
+-1 dBTP ceiling, after a 22 Hz high-pass that takes out DC and sub-rumble.
+
 **Where they come from**: every sound is synthesised from scratch by [`tools/gen_banks.py`](../tools/gen_banks.py)
 (oscillators, noise and filters). Nothing is recorded, and nothing is taken from a record or from another product.
 Run `python3 tools/make_sample_packs.py` to rebuild these files and the packs.

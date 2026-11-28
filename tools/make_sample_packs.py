@@ -1,7 +1,7 @@
 """Builds the MD|187 and MD|888 sample packs from nothing but tools/gen_banks.py.
 usage: python3 tools/make_sample_packs.py [outdir]     (needs numpy and scipy)
 Writes samples/md187 and samples/md888 (the loops) and, in outdir (default: dist/),
-MD187-sample-pack.zip and MD888-sample-pack.zip: each has the loops, every loop cut into its 8 slices,
+MD187-sample-pack.zip and MD888-sample-pack.zip, mastered by tools/master_banks.py: each has the loops, every loop cut into its 8 slices,
 a README and the licence. Every sound is synthesised by gen_banks.py; nothing is recorded or sampled."""
 import os, sys, wave, zipfile, subprocess
 
@@ -34,6 +34,7 @@ def add(z, name, data):
 
 def main():
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'gen_banks.py'), SAMPLES], check=True)
+    subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'master_banks.py'), SAMPLES], check=True)   # every bank at -13 LUFS, -1 dBTP
     os.makedirs(OUT, exist_ok=True)
     licence = open(os.path.join(SAMPLES, 'LICENSE'), 'rb').read()
     for key, (name, style, bpm, banks) in PACKS.items():
