@@ -171,6 +171,52 @@ void DragMidiButton::mouseUp(const juce::MouseEvent& e) {
     dragged = false;
 }
 
+// ------------------------------------------------------------------ update check
+// Once per DAW session, the first editor that opens reads plugin-version.txt from the "plugin" release (the plugin
+// workflow writes it after the installers). If it is newer than this build, an UPDATE button appears in the top bar.
+// A plugin cannot replace itself while the DAW has it loaded, so the button downloads the installer.
+namespace {
+const char* releaseUrl = "https://github.com/mathewdunn89-ggw/MD-MODULE/releases/download/plugin/";
+std::atomic<bool> updateAsked { false };
+juce::String latestVersion;   // message thread only
+bool isNewer(const juce::String& a, const juce::String& b) {
+    auto x = juce::StringArray::fromTokens(a, ".", ""), y = juce::StringArray::fromTokens(b, ".", "");
+    for (int i = 0; i < 3; ++i) { int p = x[i].getIntValue(), q = y[i].getIntValue(); if (p != q) return p > q; }
+    return false;
+}
+juce::String updateUrl() {
+   #if JUCE_MAC
+    return juce::String(releaseUrl) + "md442-plugin-mac.pkg";
+   #else
+    return juce::String(releaseUrl) + "md442-plugin-windows.exe";
+   #endif
+}
+struct UpdateCheck : juce::Thread {
+    juce::Component::SafePointer<MD442Editor> ed; std::unique_ptr<juce::WebInputStream> in; juce::CriticalSection l;
+    explicit UpdateCheck(MD442Editor* e) : juce::Thread("MD442 update check"), ed(e) {}
+    void cancel() { signalThreadShouldExit(); const juce::ScopedLock sl(l); if (in) in->cancel(); }
+    void run() override {
+        { const juce::ScopedLock sl(l); if (threadShouldExit()) return; in = std::make_unique<juce::WebInputStream>(juce::URL(juce::String(releaseUrl) + "plugin-version.txt"), false); }
+        in->withConnectionTimeout(6000).withNumRedirectsToFollow(5);
+        if (threadShouldExit() || !in->connect(nullptr) || in->getStatusCode() != 200) { updateAsked = false; return; }
+        auto v = in->readString().trim();
+        if (threadShouldExit() || v.isEmpty() || !v.containsOnly("0123456789.")) return;
+        juce::MessageManager::callAsync([p = ed, v] { latestVersion = v; if (p != nullptr) p->showUpdate(); });
+    }
+};
+}
+void MD442Editor::showUpdate() {
+    if (latestVersion.isEmpty() || !isNewer(latestVersion, JucePlugin_VersionString)) return;
+    updateBtn.setButtonText("UPDATE " + latestVersion);
+    updateBtn.setColour(juce::TextButton::buttonColourId, ui::accent); updateBtn.setColour(juce::TextButton::textColourOffId, juce::Colours::black);
+    updateBtn.setWantsKeyboardFocus(false); updateBtn.setVisible(true); resized();
+}
+void MD442Editor::checkForUpdate() {
+    if (latestVersion.isNotEmpty()) { showUpdate(); return; }
+    if (updateAsked.exchange(true)) return;
+    updateCheck = std::make_unique<UpdateCheck>(this); updateCheck->startThread(juce::Thread::Priority::low);
+}
+
 // ------------------------------------------------------------------ editor
 MD442Editor::MD442Editor(MD442Processor& p) : AudioProcessorEditor(&p), proc(p) {
     setLookAndFeel(&look);
@@ -248,8 +294,12 @@ MD442Editor::MD442Editor(MD442Processor& p) : AudioProcessorEditor(&p), proc(p) 
     toastLbl.setJustificationType(juce::Justification::centred); toastLbl.setFont(juce::FontOptions(13.f, juce::Font::bold)); toastLbl.setVisible(false);
     setResizable(true, true); setResizeLimits(980, 620, 1800, 1100); setSize(1120, 690);
     setWantsKeyboardFocus(true);
+    addChildComponent(updateBtn); updateBtn.onClick = [this] { juce::URL(updateUrl()).launchInDefaultBrowser(); };
+    updateBtn.setTooltip("Downloads the new installer. Close your DAW, run it, then open the DAW again.");
     rebuildVoiceKnobs(); refreshTop(); applyStyle((int)std::lround(proc.engine.pv("brk.kit"))); startTimerHz(30);
+    checkForUpdate();
 }
+
 // the keys go to the editor, not to whichever button was clicked last (SPACE on a focused button would press that button)
 void MD442Editor::keysToEditor() {
     std::function<void(juce::Component*)> walk = [&](juce::Component* c) { for (auto* ch : c->getChildren()) { ch->setWantsKeyboardFocus(false); walk(ch); } };
@@ -294,7 +344,11 @@ bool MD442Editor::keyPressed(const juce::KeyPress& kp) {
     }
     return false;
 }
-MD442Editor::~MD442Editor() { stopTimer(); if (sender) sender->stopThread(3000); setLookAndFeel(nullptr); }
+MD442Editor::~MD442Editor() {
+    stopTimer(); if (sender) sender->stopThread(3000);
+    if (updateCheck) { static_cast<UpdateCheck*>(updateCheck.get())->cancel(); updateCheck->stopThread(8000); }
+    setLookAndFeel(nullptr);
+}
 
 void MD442Editor::select(int k, bool sound) {
     proc.selected = k; rebuildVoiceKnobs(); grid.repaint();
@@ -367,6 +421,7 @@ void MD442Editor::resized() {
     for (int i = 0; i < 8; ++i) sceneBtns[i]->setBounds(top.removeFromLeft(30).reduced(2));
     addScene.setBounds(top.removeFromLeft(28).reduced(2)); delScene.setBounds(top.removeFromLeft(28).reduced(2)); chainBtn.setBounds(top.removeFromLeft(64).reduced(2));
     lenBox.setBounds(top.removeFromLeft(78).reduced(2));
+    if (updateBtn.isVisible()) updateBtn.setBounds(top.removeFromRight(130).reduced(2));
     r.removeFromTop(6);
     auto bottom = r.removeFromBottom(250); r.removeFromBottom(6);
     auto tools = r.removeFromBottom(26); randomBtn.setBounds(tools.removeFromLeft(90).reduced(2)); clearBtn.setBounds(tools.removeFromLeft(80).reduced(2));

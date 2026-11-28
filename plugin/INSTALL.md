@@ -31,3 +31,6 @@ Mac: VST3 and Audio Unit (AU), Apple Silicon and Intel. Windows: VST3, 64-bit. B
 - **DRAG MIDI** drags the beat onto a track as a MIDI clip (drums on channel 1, bass on 2, chords on 3). Turn PATTERN off when you play the clip, so it does not play twice.
 - **IMPORT / EXPORT** read and write MD|442 beat files (.md442.json). Beats saved in Documents/MD-442/Beats show up in the preset menu.
 - **SEND TO KEYBOARD** sends the beat's scenes to an SMK-37 or FM-1 running the MD|442, MD|187 or MD|888 firmware (1.6 is the current one), as patterns 9 to 16. The parts are named as on the keyboard: DRUMS 1, DRUMS 2, BASS, CHORDS, BREAKS.
+
+## Updates
+When a newer plugin is out, an orange **UPDATE** button appears at the top right of the MD-442 window (it checks once each time your DAW starts). Click it to download the installer, close the DAW, run the installer, and open the DAW again. Your beats and DAW projects are kept. The first build with the button is the one after 1.1.5; older ones need one last download from the release.

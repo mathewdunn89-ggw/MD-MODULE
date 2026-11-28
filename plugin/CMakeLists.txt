@@ -1,5 +1,13 @@
 cmake_minimum_required(VERSION 3.22)
-project(MD442_PLUGIN VERSION 1.0.0)
+# The plugin's own version (shown to the update check): CI sets MD442_VERSION, local builds are 1.0.0.
+if (NOT DEFINED MD442_VERSION)
+    if (DEFINED ENV{MD442_VERSION})
+        set(MD442_VERSION "$ENV{MD442_VERSION}")
+    else()
+        set(MD442_VERSION "1.0.0")
+    endif()
+endif()
+project(MD442_PLUGIN VERSION ${MD442_VERSION})
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
