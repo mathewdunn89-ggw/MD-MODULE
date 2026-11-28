@@ -4,7 +4,7 @@ name: Sample packs (MD187, MD888)
 on:
   push:
     branches: [main]
-    paths: ['tools/gen_banks.py', 'tools/make_sample_packs.py', 'samples/LICENSE', '.github/workflows/sample-packs.yml']
+    paths: ['tools/gen_banks.py', 'tools/master_banks.py', 'tools/make_sample_packs.py', 'samples/LICENSE', '.github/workflows/sample-packs.yml']
   workflow_dispatch:
 permissions:
   contents: write
