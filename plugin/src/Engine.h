@@ -68,10 +68,14 @@ private:
     // banks of six square waves for the metal
     struct Bank { Osc o[6]; Smooth f[6]; double v = 0; void tick(double sr) { double s = 0; for (int i = 0; i < 6; ++i) s += o[i].tick(f[i].next(), sr); v = s * .17; } } hat, crb, rdb;
     // channels
+public:
     struct Channel {
         Shaper entry; Biquad stHp; Shaper cdrv; MovingBiquad clp, chp; Smooth gain, pan, sv, sd;
+        Biquad strip[2]; int nStrip = 0; Compressor sc; bool hasSc = false; double scMake = 1;   // the mixing desk: fixed EQ, and a compressor on bass and BREAK
         double in = 0;
-    } chs[NUM_SOUND], bch;   // bch: the BREAK's channel
+    };
+private:
+    Channel chs[NUM_SOUND], bch;   // bch: the BREAK's channel
     Smooth rum, brkGain; Biquad rumLp;
     Param duck { 1 }, bduck { 1 };   // the kick dips everything else for a moment, and the bass a bit further
     // reverb
@@ -84,7 +88,7 @@ private:
     // dub delay
     DelayLine dl; MovingBiquad dlp, dhp; Biquad dret; Smooth fb, dtime;
     // master
-    MovingBiquad lo[2], mid[2], hi[2], lp1[2], lp2[2], hp1[2], hp2[2]; Shaper drv[2]; Smooth mst; Compressor comp;
+    MovingBiquad lo[2], mid[2], hi[2], lp1[2], lp2[2], hp1[2], hp2[2]; Shaper drv[2]; Smooth mst; Compressor comp, lim;
     // sequencer
     struct Pending { double t; int idx; long long bar; };
     struct BrkPart; std::unique_ptr<Part> brk;   // the BREAK plays one sound at a time
@@ -97,6 +101,7 @@ private:
     void playStep(int idx, double t, long long bar = 0);
     void runSequencer(int n, const Transport& tr);
     double trim() const;
+    double brkTrim() const;   // the BREAK's level from the mastering pass (the web app's MIXFIX on the sampler)
     void setT(Smooth& s, double v, double tc, bool snap) { if (snap) s.snap(v); else s.set(v, tc, sr); }
     void filt(MovingBiquad& lp, MovingBiquad& hp, double v, bool snap);
 };

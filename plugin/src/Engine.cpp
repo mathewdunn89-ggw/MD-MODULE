@@ -3,7 +3,46 @@
 
 namespace md442 {
 
-static const double BUS = .4, CLIPIN = .56, OUT = .79, DUCK = .75, BDUCK = .72, SM_GAIN = 2.2;
+static const double BUS = .4, CLIPIN = .56, OUT = .75, DUCK = .75, BDUCK = .72, SM_GAIN = 2.2;   // OUT: -1.45 dBFS ceiling, true peaks under -1 dBTP
+// MIXING DESK, as in md442.js (STRIP, SCOMP, LIM_T): every channel's fixed EQ, the way an engineer sets up a drum mix before touching a fader.
+struct StripBand { Biquad::Type t; double f, q, g; };
+static std::vector<StripBand> stripOf(int k) {
+    using B = Biquad;
+    switch (k) {
+        case BD: return {{B::HIGHPASS, 24, .7, 0}, {B::PEAKING, 340, 1.3, -2}};
+        case BS: return {{B::HIGHPASS, 30, .6, 0}, {B::PEAKING, 240, 1.1, -1.5}};
+        case SD: return {{B::HIGHPASS, 95, .7, 0}, {B::PEAKING, 480, 1.4, -1.5}};
+        case CP: return {{B::HIGHPASS, 190, .7, 0}, {B::PEAKING, 900, 1.2, -1}};
+        case RS: return {{B::HIGHPASS, 230, .7, 0}};
+        case LT: return {{B::HIGHPASS, 45, .7, 0}};
+        case MT: return {{B::HIGHPASS, 65, .7, 0}};
+        case HT: return {{B::HIGHPASS, 90, .7, 0}};
+        case CH: return {{B::HIGHPASS, 380, .7, 0}};
+        case OH: return {{B::HIGHPASS, 330, .7, 0}};
+        case CR: return {{B::HIGHPASS, 400, .7, 0}};
+        case RD: return {{B::HIGHPASS, 330, .7, 0}};
+        case ST: return {{B::PEAKING, 300, 1, -1.5}};
+        default: return {};
+    }
+}
+// [threshold dB, ratio, attack s, release s, knee dB]; the compressor's own make-up gain is taken back off
+static const double SCOMP_BS[5] = {-4, 3, .01, .12, 0}, SCOMP_SM[5] = {-12, 2.5, .005, .14, 0}, LIM_T = -3;
+static void setupStrip(Engine::Channel& c, double sr, const std::vector<StripBand>& b, const double* cmp) {
+    c.nStrip = (int)std::min<size_t>(2, b.size()); for (int i = 0; i < c.nStrip; ++i) c.strip[i] = Biquad(b[(size_t)i].t, sr, b[(size_t)i].f, b[(size_t)i].q, b[(size_t)i].g);
+    c.hasSc = cmp != nullptr;
+    if (cmp) { c.sc.init(sr, cmp[0], cmp[4], cmp[1], cmp[2], cmp[3]); c.scMake = std::pow(10, .6 * cmp[0] * (1 - 1 / cmp[1]) / 20); }
+}
+// After a compressor the web app's channel is stereo, and a StereoPanner treats stereo as a balance control: no -3 dB in the
+// middle. These are the gains for two equal channels, so the bass and the BREAK come out exactly as loud as in md442.js.
+static inline void balanceGains(double pn, double& gl, double& gr) {
+    double x = (pn <= 0 ? pn + 1 : pn) * PI / 2;
+    if (pn <= 0) { gl = 1 + std::cos(x); gr = std::sin(x); } else { gl = std::cos(x); gr = 1 + std::sin(x); }
+}
+static inline double runStrip(Engine::Channel& c, double x) {
+    for (int i = 0; i < c.nStrip; ++i) x = c.strip[i].process(x);
+    if (c.hasSc) { double a = x, b = x; c.sc.process(a, b); x = a * c.scMake; }
+    return x;
+}
 static const double LEVEL_SM = -4;
 // where each channel's drive starts to bite: about where that drum peaks
 static inline double cda(int k) { return k == BD ? .9 : k == BS ? .6 : k == LT || k == MT ? .5 : k == HT || k == SD || k == CP ? .45 : .35; }
@@ -105,8 +144,10 @@ void Engine::loadPreset(int idx) {
     for (size_t i = 0; i < defs().size(); ++i) P[i] = defs()[i].df;
     for (auto& kv : c.v) { int j = defIndex(kv.first); if (j >= 0) P[(size_t)j] = kv.second; }
     p("vol") = vol; preset = src[(size_t)idx].name; hasBeatTrim = false;
+    { auto f = mixFix442().find(preset); if (f != mixFix442().end()) for (auto& kv : f->second) { int j = defIndex(kv.first); if (j >= 0) P[(size_t)j] = std::clamp(halfR(P[(size_t)j] + kv.second), defs()[(size_t)j].mn, defs()[(size_t)j].mx); } }
     scenes.assign(1, c.sc); sc = 0; chain = false; last = 16; mute.fill(false); pend = -1;
 }
+double Engine::brkTrim() const { for (auto& s : stylePresets()) if (preset == s.name) return s.brkTrim; return 0; }
 double Engine::trim() const { if (hasBeatTrim) return beatTrim; for (auto& s : presetSources()) if (preset == s.name) return s.trim; return 0; }
 
 void Engine::prepare(double sampleRate, bool isLive) {
@@ -117,8 +158,9 @@ void Engine::prepare(double sampleRate, bool isLive) {
         auto& c = chs[k]; c = Channel();
         c.clp.init(Biquad::LOWPASS, sr, 22000, -3); c.chp.init(Biquad::HIGHPASS, sr, 10, -3);
         c.gain.snap(1); c.pan.snap(0); c.sv.snap(0); c.sd.snap(0);
+        setupStrip(c, sr, stripOf(k), k == BS ? SCOMP_BS : nullptr);
     }
-    bch = Channel(); bch.clp.init(Biquad::LOWPASS, sr, 22000, -3); bch.chp.init(Biquad::HIGHPASS, sr, 10, -3); bch.pan.snap(0); bch.sv.snap(0); bch.sd.snap(0);
+    bch = Channel(); bch.clp.init(Biquad::LOWPASS, sr, 22000, -3); bch.chp.init(Biquad::HIGHPASS, sr, 10, -3); bch.pan.snap(0); bch.sv.snap(0); bch.sd.snap(0); setupStrip(bch, sr, {{Biquad::HIGHPASS, 28, .6, 0}}, SCOMP_SM);
     chs[BD].entry.os2 = true; chs[BS].entry.os2 = true; chs[ST].stHp = Biquad(Biquad::HIGHPASS, sr, 170, .7);
     rumLp = Biquad(Biquad::LOWPASS, sr, 130, .7); rum.snap(0);
     duck = Param(1); bduck = Param(1); smEnd = -1; smLoop = false;
@@ -133,6 +175,7 @@ void Engine::prepare(double sampleRate, bool isLive) {
     }
     mst.snap(.7);
     comp.init(sr, -12, 12, 2.5, .03, .12);
+    lim.init(sr, LIM_T, 0, 20, .002, .06);   // look-ahead limiter in front of the soft clip
     effBpm = pv("bpm");
     apply(true);
 }
@@ -193,7 +236,7 @@ void Engine::apply(bool snap) {
         filt(c.clp, c.chp, P[(size_t)defIndex("flt." + id)], snap);
         setT(c.sv, v, .04, snap); setT(c.sd, d, .04, snap);
     }
-    setT(brkGain, lin(halfR(LEVEL_SM + 20 * std::log10(std::max(1.0, pv("brk.level")) / 100))), .012, snap);   // the web sampler's level: 100 = its -4 dB
+    setT(brkGain, lin(halfR(LEVEL_SM + 20 * std::log10(std::max(1.0, pv("brk.level")) / 100)) + brkTrim()), .012, snap);   // the web sampler's level: 100 = its -4 dB
     {   auto& c = bch; setT(c.pan, pv("pan.BRK") / 100, .02, snap); double cd = pv("drv.BRK") / 100; if (cd > .01) c.cdrv.setSoft(cd, .35); else c.cdrv.clear();
         filt(c.clp, c.chp, pv("flt.BRK"), snap); setT(c.sv, pv("rev.BRK") / 100 * va, .04, snap); setT(c.sd, pv("ech.BRK") / 100 * sa, .04, snap); }
     setT(fb, pv("fx.efb") / 100 * .9, .05, snap);
@@ -439,17 +482,18 @@ void Engine::process(float* L, float* R, int n, const Transport& tr) {
             if (k == BD) x = c.entry.process(x * .62);
             else if (k == BS) x = c.entry.process(x);
             else if (k == ST) x = c.stHp.process(x);
-            x = c.cdrv.process(x); x = c.clp.process(x); x = c.chp.process(x);
+            x = c.cdrv.process(x); x = c.clp.process(x); x = c.chp.process(x); x = runStrip(c, x);
             double y = x * c.gain.next(), pn = c.pan.next(), a = (pn + 1) / 2, gl = std::cos(a * PI / 2), gr = std::sin(a * PI / 2);
+            if (c.hasSc) balanceGains(pn, gl, gr);
             if (k == BD) { mixL += y * gl; mixR += y * gr; revIn += rumLp.process(y * rum.next()); }
             else { double z = k == BS ? y * bduck.next(t) : y; dkL += z * gl; dkR += z * gr; }
             revIn += y * c.sv.next(); dlyIn += y * c.sd.next();
         }
         // the BREAK sits in the middle, under the kick's duck, with a touch of the room
         {   // through its own channel: drive, filter, level, pan, and the room and echo sends, like every drum
-            auto& c = bch; double x = c.chp.process(c.clp.process(c.cdrv.process(brkIn)));
-            double y = x * brkGain.next(), pn = c.pan.next(), a = (pn + 1) / 2;
-            dkL += y * std::cos(a * PI / 2); dkR += y * std::sin(a * PI / 2);
+            auto& c = bch; double x = runStrip(c, c.chp.process(c.clp.process(c.cdrv.process(brkIn))));
+            double y = x * brkGain.next(), pn = c.pan.next(), gl, gr; balanceGains(pn, gl, gr);
+            dkL += y * gl; dkR += y * gr;
             revIn += y * c.sv.next(); dlyIn += y * c.sd.next();
         }
         // dub delay: every repeat darker than the last, a little of it into the room
@@ -474,6 +518,7 @@ void Engine::process(float* L, float* R, int n, const Transport& tr) {
         }
         double g = mst.next(); double l = ch2[0] * g, r = ch2[1] * g;
         comp.process(l, r);
+        lim.process(l, r); { const double lm = std::pow(10, .6 * LIM_T * .95 / 20); l *= lm; r *= lm; }
         auto clip = [](double x) { x = std::clamp(x * CLIPIN, -1.0, 1.0); return std::tanh(1.4 * 2.5 * x) / std::tanh(1.4) * OUT; };
         l = clip(l); r = clip(r);
         L[s] = (float)l; R[s] = (float)r; peak = std::max(peak, (float)std::max(std::fabs(l), std::fabs(r)));
