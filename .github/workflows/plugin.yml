@@ -77,6 +77,8 @@ jobs:
 
   release:
     needs: [mac, windows]
+    # Only vst-plugin publishes: other branches build and validate, but never replace the plugin people download.
+    if: github.ref == 'refs/heads/vst-plugin'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -88,4 +90,7 @@ jobs:
           ls -la out
           gh release view plugin >/dev/null 2>&1 || gh release create plugin --title "MD|442 plugin (VST3 + AU)" --notes-file plugin/INSTALL.md --latest=false
           gh release upload plugin out/md442-plugin-mac.pkg out/md442-plugin-mac.zip out/md442-plugin-windows.exe out/md442-plugin-windows.zip --clobber
+          # plugin-version.txt last: the plugin's UPDATE button appears only once the new installers are up
+          echo "$MD442_VERSION" > out/plugin-version.txt
+          gh release upload plugin out/plugin-version.txt --clobber
           gh release edit plugin --notes-file plugin/INSTALL.md --title "MD|442 plugin $MD442_VERSION (VST3 + AU)"

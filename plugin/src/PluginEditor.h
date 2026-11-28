@@ -74,6 +74,7 @@ public:
     void rebuildVoiceKnobs();
     void refreshTop();
     juce::File midiClip(bool allScenes);
+    void checkForUpdate(); void showUpdate();
 private:
     void timerCallback() override;
     void showPresetMenu();
@@ -81,7 +82,9 @@ private:
     MD442Look look;
     StepGrid grid { *this };
     juce::TextButton presetBtn, playBtn { "PLAY" }, patternBtn { "PATTERN" }, chainBtn { "CHAIN" }, addScene { "+" }, delScene { "-" },
-        importBtn { "IMPORT" }, exportBtn { "EXPORT" }, sendBtn { "SEND TO KEYBOARD" }, randomBtn { "RANDOM" }, clearBtn { "CLEAR" }, recBtn { "SEQ REC" };
+        importBtn { "IMPORT" }, exportBtn { "EXPORT" }, sendBtn { "SEND TO KEYBOARD" }, randomBtn { "RANDOM" }, clearBtn { "CLEAR" }, recBtn { "SEQ REC" },
+        updateBtn;   // shows only when a newer plugin is on the release
+    std::unique_ptr<juce::Thread> updateCheck;
     DragMidiButton dragBtn { *this };
     juce::ComboBox lenBox;
     juce::OwnedArray<juce::TextButton> sceneBtns;
