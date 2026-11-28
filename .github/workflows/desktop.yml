@@ -28,9 +28,18 @@ jobs:
         env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
       - uses: actions/upload-artifact@v4
         with: { name: '${{ matrix.file }}', path: 'desktop/dist/${{ matrix.file }}', if-no-files-found: error }
+      # latest.yml tells installed Windows apps a new version is out (and lets them install it in one click);
+      # Mac apps read the version from the same file.
+      - if: matrix.os == 'windows-latest'
+        uses: actions/upload-artifact@v4
+        with: { name: update-info, path: 'desktop/dist/latest.yml', if-no-files-found: error }
+      - if: matrix.os == 'windows-latest'
+        uses: actions/upload-artifact@v4
+        with: { name: update-blockmap, path: 'desktop/dist/${{ matrix.file }}.blockmap', if-no-files-found: warn }
   release:
     needs: build
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    # Only desktop-apps publishes: other branches build (to check them) but never replace the apps people download.
+    if: github.ref == 'refs/heads/desktop-apps'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -41,5 +50,8 @@ jobs:
         run: |
           ls -la out
           gh release view desktop >/dev/null 2>&1 || gh release create desktop --title "MD|442 desktop apps" --notes-file desktop/INSTALL.md --latest=false
+          # latest.yml last, so an app never sees a new version before its installer is up
           gh release upload desktop out/md442-mac.dmg out/md442-windows.exe --clobber
+          if [ -f out/md442-windows.exe.blockmap ]; then gh release upload desktop out/md442-windows.exe.blockmap --clobber; fi
+          gh release upload desktop out/latest.yml --clobber
           gh release edit desktop --notes-file desktop/INSTALL.md --title "MD|442 desktop apps (build ${GITHUB_RUN_NUMBER})"

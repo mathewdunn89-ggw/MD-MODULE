@@ -14,3 +14,8 @@ Plug in your M-VAVE SMK-37 Elite / Pro, FM-1 or any USB MIDI controller, open MD
 2. If Windows SmartScreen says "Windows protected your PC", click **More info → Run anyway**.
 
 These warnings appear because the first builds are not code-signed yet. They are safe to open.
+
+## Updates
+You only install once (from 1.2.0 on). The machine itself loads from music.nestgroup.space every time the app opens, so every change on the site is there the next time you open MD-442 (or press ⌘R / Ctrl+R). Offline, it opens with the newest version it has seen.
+
+When the app itself changes, MD-442 tells you: on **Windows** it downloads the update in the background and asks to restart (or installs it when you close the app); on **Mac** it says a new version is out and opens the download, and **MD-442 → Check for Updates…** checks by hand. Mac apps can only replace themselves once they are signed with an Apple Developer ID.
