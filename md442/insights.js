@@ -1,5 +1,6 @@
 // Page-view counting for the public pages (Vercel Web Analytics): no cookie, nothing stored in the browser.
 // One view per page load. The address is sent without its hash and without any query string except the utm_ tags.
+// The address of the page you came from is passed on without any query string or hash.
 // Skipped with Do Not Track or Global Privacy Control on, inside a frame, offline, on a local copy, and inside the
 // installed app (phone, desktop or Android), which is the console in use and not a visit to the website.
 (function () {
@@ -24,6 +25,10 @@
         return ev;
       } catch (_) { return null; }
     });
+    try {   // the counting script also reports the page you came from: give it that address without its query string or hash
+      var rf = document.referrer, ru;
+      if (rf && /[?#]/.test(rf)) { ru = new URL(rf); rf = ru.origin + ru.pathname; Object.defineProperty(document, 'referrer', { configurable: true, get: function () { return rf; } }); }
+    } catch (_) {}
     var s = document.createElement('script');
     s.defer = true; s.src = '/_vercel/insights/script.js';
     s.onerror = function () {};   // not switched on, or blocked by the browser: the page carries on without it
