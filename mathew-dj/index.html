@@ -90,28 +90,22 @@ input[type=range]{accent-color:#f2f2f2}
   </div>
 </header>
 
-<a href="https://www.facebook.com/events/1314947590090130" target="_blank" rel="noopener" data-cursor="EVENT" style="text-decoration:none;color:inherit;position:relative;z-index:2;background:#0a0a0a;border-top:1px solid #262626;border-bottom:1px solid #262626;padding:clamp(20px,2.4vw,32px) clamp(16px,3vw,40px);display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;display:none" data-hidden="past-gig">
+<!-- Upcoming gigs. Each row carries data-gig-end (when the night finishes, Koh Phangan time, +07:00).
+     gigs.js shows rows that have not ended yet and hides the rest, so a gig disappears by itself once it has passed.
+     Add a gig by copying a row and changing its link, data-gig-end, name, place and date. Keep rows in date order. -->
+<a href="https://www.facebook.com/events/1852278716096335/" target="_blank" rel="noopener" data-cursor="EVENT" data-gig-end="2026-12-05T04:00:00+07:00" style="text-decoration:none;color:inherit;position:relative;z-index:2;background:#0a0a0a;border-top:1px solid #262626;border-bottom:1px solid #262626;padding:clamp(20px,2.4vw,32px) clamp(16px,3vw,40px);flex-wrap:wrap;align-items:center;gap:16px 32px;display:none">
   <div style="flex:0 0 120px;display:flex;align-items:center;gap:12px;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#3dff7a"><span style="width:8px;height:8px;border-radius:50%;background:#3dff7a;box-shadow:0 0 10px #3dff7a"></span>Next gig</div>
   <div style="flex:1 1 260px;min-width:0;display:flex;align-items:baseline;gap:10px 24px;flex-wrap:wrap;justify-content:flex-start">
-    <span style="font-family:'Anybody',sans-serif;font-weight:900;font-variation-settings:'wdth' 140;font-size:clamp(26px,3.6vw,52px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;color:#fff">Jungle Experience</span>
-    <span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(20px,2vw,28px);color:#a3a3a3">Koh Phangan</span>
+    <span style="font-family:'Anybody',sans-serif;font-weight:900;font-variation-settings:'wdth' 140;font-size:clamp(26px,3.6vw,52px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;color:#fff">Sabaii Bay</span>
+    <span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(20px,2vw,28px);color:#a3a3a3">Sabaii Friday Beach Party · Koh Phangan</span>
   </div>
   <div style="flex:0 1 330px;display:flex;gap:8px;flex-wrap:wrap;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase">
-    <span style="padding:9px 14px;border:1px solid #3a3a3a;border-radius:999px;color:#f2f2f2">23rd</span>
-    <span style="padding:9px 14px;border:1px solid #3dff7a;border-radius:999px;color:#3dff7a">Main stage</span>
+    <span style="padding:9px 14px;border:1px solid #3a3a3a;border-radius:999px;color:#f2f2f2">Fri 4 Dec</span>
+    <span style="padding:9px 14px;border:1px solid #3dff7a;border-radius:999px;color:#3dff7a">Sunset 5 PM · Party 8 PM</span>
+    <span style="padding:9px 14px;border:1px solid #3a3a3a;border-radius:999px;color:#f2f2f2">Free entry</span>
     <span style="padding:9px 14px;border-radius:999px;background:#3dff7a;color:#0a0a0a">Event ↗</span>
   </div>
 </a>
-<div style="position:relative;z-index:2;background:#0a0a0a;border-bottom:1px solid #262626;padding:clamp(14px,1.6vw,20px) clamp(16px,3vw,40px);display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;display:none" data-hidden="past-gig">
-  <div style="flex:0 0 120px;display:flex;align-items:center;gap:12px;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8a8a8a"><span style="width:8px;height:8px;border-radius:50%;border:1px solid #8a8a8a"></span>Then</div>
-  <div style="flex:1 1 260px;min-width:0;display:flex;align-items:baseline;gap:10px 24px;flex-wrap:wrap;justify-content:flex-start">
-    <span style="font-family:'Anybody',sans-serif;font-weight:900;font-variation-settings:'wdth' 140;font-size:clamp(20px,2.4vw,34px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;color:#f2f2f2">Tiki Beach</span>
-    <span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(18px,1.7vw,24px);color:#a3a3a3">Full Moon Party · Koh Phangan</span>
-  </div>
-  <div style="flex:0 1 330px;display:flex;gap:8px;flex-wrap:wrap;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase">
-    <span style="padding:9px 14px;border:1px solid #3a3a3a;border-radius:999px;color:#f2f2f2">24th</span>
-  </div>
-</div>
 
 <section id="bio" style="position:relative;z-index:2;padding:clamp(80px,11vw,160px) clamp(16px,3vw,40px)">
   <div style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid #262626;padding-top:18px;margin-bottom:clamp(36px,5vw,72px)">
@@ -1741,6 +1735,7 @@ class Component extends DCLogic {
   }
 }
 </script>
+<script src="gigs.js" defer></script>
 <script src="mix-autoplay.js" data-enter="1" defer></script>
 <script src="/md442/insights.js" defer></script>
 </body>
