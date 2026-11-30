@@ -65,6 +65,32 @@ let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); i
   ok(JSON.stringify(await ev(p, 'Session')) === '[{"area":"app"}]', 'installed app: app session');
   ok((await bs(p, { type: 'pageview', url: O + '/md442/?app=1' })) === null, 'installed app: no pageview');
   await ctx.close();
+  // 3b. phone app launch: /md442/?app=1 hands over to /md442/app/ and the opening is counted there, once
+  ctx = await mk({ viewport: { width: 390, height: 800 } }); p = await ctx.newPage();
+  await p.goto(O + '/md442/?app=1'); await p.waitForURL('**/md442/app/'); await p.waitForLoadState('load');
+  ok(JSON.stringify(await ev(p, 'Session')) === '[{"area":"app"}]', 'phone app launch through the hand-over: one app session');
+  // back after more than half an hour away: a new session; a short absence: none
+  await p.waitForTimeout(2300);
+  await p.evaluate(() => { window.__v = 'hidden'; Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => window.__v }); document.dispatchEvent(new Event('visibilitychange')); });
+  await p.evaluate(() => { window.__v = 'visible'; document.dispatchEvent(new Event('visibilitychange')); });
+  ok((await ev(p, 'Session')).length === 1, 'back after a moment: same session');
+  await p.evaluate(() => { window.__v = 'hidden'; document.dispatchEvent(new Event('visibilitychange')); const now = Date.now; Date.now = () => now() + 31 * 60 * 1000; window.__v = 'visible'; document.dispatchEvent(new Event('visibilitychange')); });
+  ok((await ev(p, 'Session')).length === 2, 'back after 31 minutes away: a new session');
+  await ctx.close();
+  // 3c. opened in a background tab: no session until it is looked at
+  ctx = await mk(); await ctx.addInitScript(() => { window.__v = 'hidden'; Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => window.__v }); });
+  p = await ctx.newPage(); await p.goto(O + '/md442/download/');
+  ok((await ev(p, 'Session')).length === 0, 'background tab: not a session yet');
+  await p.evaluate(() => { window.__v = 'visible'; document.dispatchEvent(new Event('visibilitychange')); });
+  ok((await ev(p, 'Session')).length === 1, 'background tab looked at: a session');
+  // sleep: 10 minutes pass with timers stopped, then the page is hidden: not counted as screen time
+  await p.evaluate(() => { const now = Date.now; Date.now = () => now() + 10 * 60 * 1000; window.__v = 'hidden'; document.dispatchEvent(new Event('visibilitychange')); });
+  ok((await ev(p, 'Time')).every(t => t.sec < 60), 'sleep is not screen time: ' + JSON.stringify(await ev(p, 'Time')));
+  await ctx.close();
+  // 3d. arriving through the old firmware address is still a visit
+  ctx = await mk(); p = await ctx.newPage(); await p.goto(O + '/md442/download/', { referer: O + '/md442/firmware/' });
+  ok((await ev(p, 'Session')).length === 1, 'through the firmware forward: a session');
+  await ctx.close();
   // 4. DNT / GPC / Android: nothing
   for (const [label, init] of [['GPC', () => Object.defineProperty(navigator, 'globalPrivacyControl', { get: () => true })], ['DNT', () => Object.defineProperty(navigator, 'doNotTrack', { get: () => '1' })]]) {
     ctx = await mk(); await ctx.addInitScript(init); p = await ctx.newPage(); await p.goto(O + '/md442/download/');

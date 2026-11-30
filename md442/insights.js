@@ -87,24 +87,48 @@
     // before it), or the other half of this one (website to app, app to website). Moving between pages of the same half,
     // reloading, and coming back with the Back button carry on the session already counted.
     var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}, navType = nav.type || 'navigate';
-    var fromArea = null;
-    try { if (cameFrom) { var cf = new URL(cameFrom); if (cf.origin === location.origin) fromArea = areaOf(cf.pathname, false); } } catch (_) {}
-    if (navType === 'navigate' && (installed ? !fromArea : fromArea !== area)) track('Session', { area: area });
+    var fromArea = null, launch = false;
+    try {
+      if (cameFrom) {
+        var cf = new URL(cameFrom);
+        // The installed app opens on /md442/?app=1, which on a phone hands straight over to the phone console: that
+        // hand-over is the app being opened, not a page before it. Nor is the old firmware address, which only forwards.
+        launch = cf.origin === location.origin && /[?&]app=1(&|$)/.test(cf.search);
+        if (cf.origin === location.origin && !launch && !/^\/md\d+\/firmware\//.test(cf.pathname)) fromArea = areaOf(cf.pathname, false);
+      }
+    } catch (_) {}
+    // The page that is about to hand over to the phone console (the same test as the top of md442/index.html) leaves the count to it.
+    var handingOver = installed && !APP.test(location.pathname) && mm('(max-width: 760px), (pointer: coarse) and (max-width: 1024px)');
+    var starts = navType === 'navigate' && !handingOver && (installed ? !fromArea : fromArea !== area);
     // Rounded so the report stays a short list of values: to 5 s under a minute, 30 s under ten minutes, 5 min under an
     // hour, 15 min beyond, and never more than 4 hours for one stretch on screen.
     var bucket = function (s) {
       var step = s < 60 ? 5 : s < 600 ? 30 : s < 3600 ? 300 : 900;
       return Math.min(14400, Math.max(5, Math.round(s / step) * step));
     };
-    var since = d.visibilityState === 'visible' ? Date.now() : 0;
+    // since: when the current stretch on screen began (0 while off screen). seen: the last moment the page was known to
+    // be running. hiddenAt: when it last left the screen.
+    var since = 0, seen = 0, hiddenAt = 0, AWAY = 30 * 60 * 1000;
+    // Timers stop while a computer sleeps: a gap of over 90 s between ticks is sleep, not screen time, so it is taken out.
+    var tick = function () { var t = Date.now(); if (since && t - seen > 90000) since += t - seen; seen = t; };
+    var show = function () {
+      if (d.visibilityState !== 'visible' || since) return;
+      // Counted when the page is first actually on screen (a tab opened in the background and never looked at is not a
+      // visit), and again when it comes back after more than half an hour away: the app left open for days is opened afresh.
+      if (starts || (hiddenAt && Date.now() - hiddenAt > AWAY)) { starts = false; track('Session', { area: area }); }
+      since = seen = Date.now();
+    };
     var flush = function () {
       if (!since) return;
-      var s = (Date.now() - since) / 1000; since = 0;
+      tick();
+      var s = (seen - since) / 1000; since = 0; hiddenAt = Date.now();
       if (s >= 2) track('Time', { area: area, sec: bucket(s) });
     };
-    d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'visible') { if (!since) since = Date.now(); } else flush(); });
+    setInterval(tick, 30000);
+    d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'visible') show(); else flush(); });
     window.addEventListener('pagehide', flush);
-    window.addEventListener('pageshow', function (e) { if (e.persisted && !since && d.visibilityState === 'visible') since = Date.now(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) show(); });
+    show();
 
     var s = d.createElement('script');
     s.defer = true; s.src = '/_vercel/insights/script.js';
