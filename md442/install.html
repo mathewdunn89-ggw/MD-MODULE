@@ -603,4 +603,4 @@ const openManual = () => { if (!inManual(location.hash)) return; $("manual").ope
 document.querySelectorAll('a[href^="#m"]').forEach((a) => { if (inManual(a.getAttribute("href"))) a.addEventListener("click", () => { $("manual").open = true; }); });
 window.addEventListener("hashchange", openManual); openManual();
 window.addEventListener("beforeunload", (e) => { if (busy) { e.preventDefault(); e.returnValue = "The keyboard is being written."; } });
-</script></body></html>
+</script><script src="/md442/insights.js" defer></script></body></html>
