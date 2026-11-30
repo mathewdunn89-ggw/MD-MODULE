@@ -1,0 +1,98 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     MD|442 free sample pack: download page. The download is never gated; the email box is optional.
+     The zip is a GitHub release asset (tag samples-vol1). Signups go to /api/free-pack-signup. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MD|442 free sample pack</title>
+<meta name="description" content="Free techno, house, dub, electro and acid loops and stems from the MD|442 drum machine. 71 WAVs, free to use in your tracks.">
+<link rel="canonical" href="https://music.nestgroup.space/free-pack/">
+<meta property="og:title" content="MD|442 free sample pack">
+<meta property="og:description" content="7 grooves, every part as its own stem. 71 WAVs, free to use in your tracks.">
+<meta property="og:url" content="https://music.nestgroup.space/free-pack/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/md442/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --bg: #fff; --fg: #000; --dim: #777; --rule: #ddd; --accent: #c8700a; color-scheme: light; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #000; --fg: #fff; --dim: #888; --rule: #333; --accent: #f0a043; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --bg: #000; --fg: #fff; --dim: #888; --rule: #333; --accent: #f0a043; color-scheme: dark; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding-inline: 16px; padding-block: 48px; }
+  h1 { font-size: 28px; font-weight: 600; margin: 0 0 12px; line-height: 1.2; }
+  h2 { font-size: 18px; font-weight: 600; margin: 32px 0 8px; }
+  p { margin: 0 0 16px; }
+  .small { color: var(--dim); font-size: 13px; }
+  .dl { display: inline-block; background: var(--fg); color: var(--bg); text-decoration: none; padding: 12px 22px; font-weight: 600; }
+  ul { padding-left: 20px; margin: 0 0 16px; }
+  form { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+  input[type=email] { flex: 1 1 220px; min-width: 0; font: inherit; padding: 8px 10px; border: 1px solid var(--rule); background: var(--bg); color: var(--fg); }
+  button { font: inherit; background: none; color: var(--fg); border: 1px solid var(--fg); padding: 8px 16px; cursor: pointer; }
+  label.consent { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--dim); margin: 0 0 8px; }
+  #msg { font-size: 14px; min-height: 1.4em; }
+  a { color: inherit; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
+</style>
+</head>
+<body>
+<main>
+  <nav data-md-nav style="margin:-12px 0 22px"><a href="/">MD-Modules</a></nav><script src="/md442/site-nav.js"></script>
+  <h1>MD|442 free sample pack, vol. 1</h1>
+  <p>Seven grooves from the MD|442 drum machine, each as a 4-bar loop with every part as its own stem. Every sound was rendered straight from the MD|442 engine.</p>
+  <p><a class="dl" id="dl" href="https://github.com/mathewdunn89-ggw/MD-MODULE/releases/download/samples-vol1/md442-free-pack-vol1.zip">Download the pack (74 MB, zip)</a></p>
+  <p class="small">71 WAV files, 48 kHz stereo. No sign-up needed.</p>
+
+  <h2>What's inside</h2>
+  <ul>
+    <li>Peak Warehouse, 142 BPM</li>
+    <li>Berlin Roll, 133 BPM</li>
+    <li>Breakbeat, 134 BPM</li>
+    <li>Acid Jack, 126 BPM</li>
+    <li>Electro, 124 BPM</li>
+    <li>Deep House, 122 BPM</li>
+    <li>Dub Techno, 118 BPM</li>
+    <li>The four Loop of the day recipes</li>
+  </ul>
+  <p>Each groove has a full loop and stems for kick, hats, bass, stabs and the rest, all the same length, so they line up in your DAW at the BPM in the folder name. The loops are seamless, with reverb and echo tails wrapping round.</p>
+  <p class="small">Free to use in your own tracks, released or not. Please don't resell or re-share the samples as a pack of your own.</p>
+
+  <hr>
+  <h2>Get the next pack first</h2>
+  <p>Leave your email if you'd like to hear when vol. 2 is out. This is optional.</p>
+  <form id="f">
+    <input type="email" name="email" required placeholder="you@example.com" autocomplete="email" aria-label="Email address">
+    <button type="submit">Notify me</button>
+  </form>
+  <label class="consent"><input type="checkbox" id="ok" required> I agree to get occasional emails from MD-Modules about new sample packs and machines. I can unsubscribe at any time, and my email won't be shared or sold.</label>
+  <div id="msg" role="status" aria-live="polite"></div>
+
+  <hr>
+  <p>Make your own loops: <a href="/md442/">play MD|442 free in your browser</a>, or get it for Mac, Windows and Android.</p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), utm = {};
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { if (q.get(k)) utm[k] = q.get(k); });
+  // carry the campaign tags on to the app link, so a visit from a reel still counts once they open MD|442
+  var s = new URLSearchParams(utm).toString();
+  if (s) document.querySelectorAll('main p a[href="/md442/"]').forEach(function (a) { a.href = '/md442/?' + s; });
+  var f = document.getElementById('f'), msg = document.getElementById('msg'), ok = document.getElementById('ok');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!ok.checked) { msg.textContent = 'Tick the box to agree to the emails first.'; return; }
+    var email = f.email.value.trim();
+    msg.textContent = 'Sending...';
+    fetch('/api/free-pack-signup', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({ email: email, consent: true, pack: 'vol1' }, utm)) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (r) { msg.textContent = r.ok ? 'Thanks, you\'re on the list for vol. 2.' : (r.j.error || 'That didn\'t go through. Try again in a minute.'); if (r.ok) f.reset(); })
+      .catch(function () { msg.textContent = 'That didn\'t go through. Try again in a minute.'; });
+  });
+})();
+</script>
+</body>
+</html>
