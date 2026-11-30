@@ -80,11 +80,18 @@
     frame = el; widget = null; playing = false; binds++; beats(false);
     if (!pill) mkPill();
     if (window.IntersectionObserver) { if (io) io.disconnect(); inView = false; io = new IntersectionObserver(es => { inView = es[es.length - 1].isIntersecting; draw(); }, { threshold: .5 }); io.observe(el); }
+    // The player only answers once its own page has loaded. Asked too early (a frame made a moment ago, as the docked
+    // player is) the question is lost and it never answers: the page then never learns that the mix is playing, and the
+    // "Tap ▶" hint stays up over a player that is already running. So ask again when the frame loads, and a few more times.
+    let linked = false, asks = 0, askT = 0;
+    el.addEventListener('load', () => { if (!linked && apiState === 2) go(); });
     const go = () => {
-      if (frame !== el) return;
+      if (frame !== el || linked) return;
+      clearTimeout(askT); if (++asks < 8) askT = setTimeout(go, 1500);
       const w = window.Mixcloud.PlayerWidget(el);
       w.ready.then(() => {
-        if (frame !== el) return;
+        if (frame !== el || linked) return;
+        linked = true; clearTimeout(askT);
         widget = w;
         // Play and pause pressed inside the Mixcloud player itself count as the visitor's choice too:
         // a pause there stops the page from starting the mix again on the next click, scroll or page.
