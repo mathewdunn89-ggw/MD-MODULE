@@ -1,5 +1,30 @@
 // MD-Modules site nav: the same home logo and links on every page of music.nestgroup.space.
 // A page puts <nav data-md-nav></nav> where it wants the bar; this fills it in.
+// "Created by NEST Layer": the same small credit on every page, linking to what NEST Layer is.
+// A page puts <span data-nest-credit></span> where it wants it (its footer); pages without one get it at the end.
+(() => {
+  const url = 'https://nestgroup.space/products?utm_source=md-modules&utm_medium=referral&utm_campaign=created_by_nest_layer#layer';
+  const css = document.createElement('style');
+  css.textContent = `
+a.nestc{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 12px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);border-radius:999px;color:inherit;text-decoration:none;font:400 10px/1 'Martian Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:border-color .2s}
+a.nestc span{opacity:.72;transition:opacity .2s}
+a.nestc b{font-weight:600}
+a.nestc i{flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:var(--g,#3dff7a)}
+a.nestc:hover{border-color:var(--g,#3dff7a)}a.nestc:hover span{opacity:1}
+a.nestc:focus-visible{outline:2px solid var(--g,#3dff7a);outline-offset:2px}
+.nestc-row{display:block;margin:14px 0 0}
+p.nestc-end{display:flex;justify-content:center;margin:0;padding:28px 16px 32px}`;
+  document.head.appendChild(css);
+  const badge = '<a class="nestc" href="' + url + '" title="NEST Layer: the shared accounts, payments, AI agents and MCP connections under every NEST product"><i aria-hidden="true"></i><span>Created by <b>NEST Layer</b></span></a>';
+  const place = () => {
+    let spots = document.querySelectorAll('[data-nest-credit]');
+    if (!spots.length) { const p = document.createElement('p'); p.className = 'nestc-end'; p.setAttribute('data-nest-credit', ''); document.body.appendChild(p); spots = [p]; }
+    spots.forEach(el => { el.innerHTML = badge; });
+  };
+  // Some pages load this script near the top, before their footer exists: wait for the whole page.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
+})();
+
 (() => {
   const host = document.querySelector('nav[data-md-nav]'); if (!host) return;
   if (!document.querySelector('link[href*="family=Anybody"]')) {
