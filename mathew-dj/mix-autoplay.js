@@ -99,6 +99,11 @@
         w.events.pause.on(() => { if (frame !== el) return; const mine = playing && !stopped; playing = false; if (mine && wanted) { wanted = false; remember(true); } draw(); beats(false); });
         w.events.ended.on(() => { if (frame !== el) return; playing = false; draw(); beats(false); });
         try { w.setVolume(VOLUME); } catch (_) {}
+        // A player that started by itself (autoplay) before the link was made sends no play event afterwards, so ask it
+        // whether it is playing: now, and a few more times in case it starts just after.
+        const on = () => { if (frame !== el || playing) return; playing = true; stopped = false; draw(); beats(true); };
+        const sync = () => { if (frame !== el || playing) return; try { w.getIsPaused().then(p => { if (p === false) on(); }, () => {}); } catch (_) {} };
+        sync(); [1500, 4000, 8000, 15000].forEach(t => setTimeout(sync, t));
         draw(); tryPlay();
       });
     };
